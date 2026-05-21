@@ -1,0 +1,43 @@
+{
+    "cookie": {
+        "type": "sensitive",
+        "name": "Cookie",
+        "default": "",
+        "hint": "网易云音乐账号的Cookie，用于下载VIP歌曲（可选）"
+    },
+    "section_vkey_api": {
+        "type": "section",
+        "name": "落月API",
+        "hint": "第三方API，用于下载VIP歌曲",
+        "collapsed": false,
+        "fields": {
+            "use_vkey_api": {
+                "type": "switch",
+                "name": "启用落月API",
+                "default": false,
+                "hint": "下载失败时是否使用落月API解析"
+            }
+        }
+    },
+    "section_xcvts_api": {
+        "type": "section",
+        "name": "小尘API(波点音乐)",
+        "hint": "第三方API，波点音乐点歌接口",
+        "collapsed": false,
+        "fields": {
+            "use_xcvts_api": {
+                "type": "switch",
+                "name": "启用小尘API",
+                "default": false,
+                "hint": "下载失败时是否使用小尘API(波点音乐)下载"
+            },
+            "xcvts_quality": {
+                "type": "enum",
+                "name": "音质",
+                "default": "320kmp3",
+                "options": ["20201kmflac", "2000kflac", "320kmp3", "128kmp3", "48kaac", "192kogg", "100kogg"],
+                "hint": "小尘API音质选项"
+            }
+        }
+    }
+}

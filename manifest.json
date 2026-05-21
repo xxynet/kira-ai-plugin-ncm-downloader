@@ -1,0 +1,9 @@
+{
+    "display_name": "NCM Downloader", 
+    "plugin_id": "kira-ai-plugin-ncm-downloader", 
+    "version": "1.0.0", 
+    "author": "xxynet", 
+    "description": "网易云音乐歌曲搜索和下载插件，支持搜索歌曲并通过ID下载", 
+    "repo": "https://github.com/xxynet/kira-ai-plugin-ncm-downloader",
+    "tags": ["tools", "music", "downloader"]
+}
