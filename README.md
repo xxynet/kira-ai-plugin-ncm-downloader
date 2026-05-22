@@ -65,7 +65,7 @@ Bot会使用 `download_ncm_song` 工具下载歌曲并发送文件给你。
 
 ## 技术细节
 
-- 插件基于 `tests/NCM-Downloader` 项目开发
+- 插件基于 [NCM-Downloader](https://github.com/xxynet/NCM-Downloader) 项目开发
 - 使用网易云音乐官方API和第三方API
 - 支持NCM格式解密（基于 `ncmdump`）
 - 集成到KiraAI插件系统，支持LLM工具调用
