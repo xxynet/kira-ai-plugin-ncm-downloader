@@ -3,6 +3,7 @@ NCM Downloader Plugin APIs
 网易云音乐下载器 API 接口
 """
 from typing import Optional, Dict, Any
+import re
 import requests
 import jsonpath
 
@@ -23,28 +24,31 @@ class NCMApi:
 
     def search_songs(self, keyword: str, limit: int = 10) -> Dict[str, Any]:
         """搜索歌曲"""
-        api_url = f"https://163api.qijieya.cn/search?keywords={keyword}"
+        api_url = f"https://api.qijieya.cn/meting/?type=search&id={keyword}&limit={limit}"
         try:
-            resp = requests.get(api_url, timeout=10).json()
-            songs = jsonpath.jsonpath(resp, "$.result.songs")
-            if not songs:
+            resp = requests.get(api_url, timeout=10)
+            songs = resp.json()
+            if not songs or not isinstance(songs, list):
                 return {"status": "error", "message": "未找到相关歌曲"}
 
-            songs = songs[0] if songs else []
             result = []
             for i, song in enumerate(songs[:limit]):
-                song_name = jsonpath.jsonpath(song, "$.name")
-                song_artists = jsonpath.jsonpath(song, "$.artists[*].name")
-                song_id = jsonpath.jsonpath(song, "$.id")
-                album_name = jsonpath.jsonpath(song, "$.album.name")
+                song_name = song.get("name")
+                artist = song.get("artist", "未知艺术家")
+                url = song.get("url", "")
+                # 从 url 中提取歌曲 ID，如 ...&id=509781655
+                song_id = None
+                match = re.search(r'[?&]id=(\d+)', url)
+                if match:
+                    song_id = int(match.group(1))
 
                 if song_name and song_id:
                     result.append({
                         "index": i + 1,
-                        "id": song_id[0],
-                        "name": song_name[0],
-                        "artists": ", ".join(song_artists) if song_artists else "未知艺术家",
-                        "album": album_name[0] if album_name else "未知专辑"
+                        "id": song_id,
+                        "name": song_name,
+                        "artists": artist,
+                        "album": "未知专辑"
                     })
 
             return {"status": "success", "songs": result}
